@@ -3,7 +3,7 @@ import { CommonService } from 'src/common/common.service';
 
 @Injectable()
 export class BatchJobService {
-  constructor(private commonService: CommonService) { }
+  constructor(private commonService: CommonService) {}
 
   // get database time
   async getDatabaseTime(): Promise<Date | null> {
@@ -14,10 +14,10 @@ export class BatchJobService {
     // );
     const dbTime = result.recordset[0]?.currentTime
       ? new Date(
-        new Date(result.recordset[0].currentTime)
-          .toISOString()
-          .replace(/\.\d{3}Z$/, 'Z'),
-      )
+          new Date(result.recordset[0].currentTime)
+            .toISOString()
+            .replace(/\.\d{3}Z$/, 'Z'),
+        )
       : null;
 
     return dbTime;
@@ -283,7 +283,6 @@ export class BatchJobService {
     }
   }
 
-
   // process Line_CRC9
   // sp_AutoStart_CRC9
   // sp_MappedMES_CRC9
@@ -455,7 +454,6 @@ export class BatchJobService {
     }
   }
 
-
   // ==========================
   // process Line_CYE3
   // ==========================
@@ -583,7 +581,6 @@ export class BatchJobService {
       };
     }
   }
-
 
   // ==========================
   // process Line_HCYE3
@@ -713,7 +710,133 @@ export class BatchJobService {
     }
   }
 
+  // ==========================
+  // process Line_Coat
+  // ==========================
 
+  // sp_AutoStart_Coat
+  async processLineTPS_sp_AutoStart_Coat() {
+    try {
+      const req = await this.commonService.getConnection();
+      const result = await req.execute('sp_AutoStart_Coat');
+
+      return {
+        process: 'sp_AutoStart_Coat',
+        status: 'SUCCESS',
+        recordset: result.recordset?.length > 0 ? result.recordset : null,
+      };
+    } catch (error) {
+      return {
+        process: 'sp_AutoStart_Coat',
+        status: 'ERROR',
+        message: error.message,
+      };
+    }
+  }
+
+  // sp_MappedMES_Coat
+  async processLineTPS_sp_MappedMES_Coat() {
+    try {
+      const req = await this.commonService.getConnection();
+      const result = await req.execute('sp_MappedMES_Coat');
+
+      return {
+        process: 'sp_MappedMES_Coat',
+        status: 'SUCCESS',
+        recordset: result.recordset?.length > 0 ? result.recordset : null,
+      };
+    } catch (error) {
+      return {
+        process: 'sp_MappedMES_TPS',
+        status: 'ERROR',
+        message: error.message,
+      };
+    }
+  }
+
+  // sp_MappedMES_Coat_003
+  async processLineTPS_sp_MappedMES_Coat_003() {
+    try {
+      const req = await this.commonService.getConnection();
+      const result = await req.execute('sp_MappedMES_Coat_003');
+
+      return {
+        process: 'sp_MappedMES_Coat_003',
+        status: 'SUCCESS',
+        recordset: result.recordset?.length > 0 ? result.recordset : null,
+      };
+    } catch (error) {
+      return {
+        process: 'sp_MappedMES_Coat_003',
+        status: 'ERROR',
+        message: error.message,
+      };
+    }
+  }
+
+  // ==========================
+  // process Line_Chamfer
+  // ==========================
+
+  // sp_AutoStart_Chamfer
+  async processLineTPS_sp_AutoStart_Chamfer() {
+    try {
+      const req = await this.commonService.getConnection();
+      const result = await req.execute('sp_AutoStart_Chamfer');
+
+      return {
+        process: 'sp_AutoStart_Chamfer',
+        status: 'SUCCESS',
+        recordset: result.recordset?.length > 0 ? result.recordset : null,
+      };
+    } catch (error) {
+      return {
+        process: 'sp_AutoStart_Chamfer',
+        status: 'ERROR',
+        message: error.message,
+      };
+    }
+  }
+
+  // sp_MappedMES_Coat
+  async processLineTPS_sp_MappedMES_Chamfer() {
+    try {
+      const req = await this.commonService.getConnection();
+      const result = await req.execute('sp_MappedMES_Chamfer');
+
+      return {
+        process: 'sp_MappedMES_Chamfer',
+        status: 'SUCCESS',
+        recordset: result.recordset?.length > 0 ? result.recordset : null,
+      };
+    } catch (error) {
+      return {
+        process: 'sp_MappedMES_Chamfer',
+        status: 'ERROR',
+        message: error.message,
+      };
+    }
+  }
+
+  // sp_MappedMES_Chamfer_003
+  async processLineTPS_sp_MappedMES_Chamfer_003() {
+    try {
+      const req = await this.commonService.getConnection();
+      const result = await req.execute('sp_MappedMES_Chamfer_003');
+
+      return {
+        process: 'sp_MappedMES_Chamfer_003',
+        status: 'SUCCESS',
+        recordset: result.recordset?.length > 0 ? result.recordset : null,
+      };
+    } catch (error) {
+      return {
+        process: 'sp_MappedMES_Chamfer_003',
+        status: 'ERROR',
+        message: error.message,
+      };
+    }
+  }
 
   async processKMTAutoStartLeak() {
     try {

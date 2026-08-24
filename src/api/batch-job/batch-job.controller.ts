@@ -118,6 +118,9 @@ export class BatchJobController extends BaseController {
       this.Job_Line_HCYE2();
       this.Job_Line_HCYE3();
       this.Job_Line_TPS();
+
+      this.Job_Line_Coat();
+      this.Job_Line_Chamfer();
     }
 
     if (
@@ -358,6 +361,46 @@ export class BatchJobController extends BaseController {
 
     } catch (error) {
       this.writeBatchLog('[ERROR] ' + JSON.stringify(error), 'TPS');
+    }
+  }
+
+  async Job_Line_Coat() {
+    try {
+      this.writeBatchLog('Job_Line_Coat started', 'Coat');
+
+      const result = await this.service.processLineTPS_sp_AutoStart_Coat();
+      this.writeBatchLog(JSON.stringify(result), 'Coat');
+
+      const result2 =
+        await this.service.processLineTPS_sp_MappedMES_Coat();
+      this.writeBatchLog(JSON.stringify(result2), 'Coat');
+
+      const result3 =
+        await this.service.processLineTPS_sp_MappedMES_Coat_003();
+      this.writeBatchLog(JSON.stringify(result3), 'Coat');
+
+    } catch (error) {
+      this.writeBatchLog('[ERROR] ' + JSON.stringify(error), 'Coat');
+    }
+  }
+
+  async Job_Line_Chamfer() {
+    try {
+      this.writeBatchLog('Job_Line_Chamfer started', 'Chamfer');
+
+      const result = await this.service.processLineTPS_sp_AutoStart_Chamfer();
+      this.writeBatchLog(JSON.stringify(result), 'Chamfer');
+
+      const result2 =
+        await this.service.processLineTPS_sp_MappedMES_Chamfer();
+      this.writeBatchLog(JSON.stringify(result2), 'Chamfer');
+
+      const result3 =
+        await this.service.processLineTPS_sp_MappedMES_Chamfer_003();
+      this.writeBatchLog(JSON.stringify(result3), 'Chamfer');
+
+    } catch (error) {
+      this.writeBatchLog('[ERROR] ' + JSON.stringify(error), 'Chamfer');
     }
   }
 
