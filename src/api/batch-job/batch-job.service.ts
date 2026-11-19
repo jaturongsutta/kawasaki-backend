@@ -894,4 +894,119 @@ export class BatchJobService {
       };
     }
   }
+
+
+  async processKMTAutoStart_CRC7() {
+    try {
+      const req = await this.commonService.getConnection();
+      const result = await req.execute('sp_AutoStart_CRC7');
+
+      return {
+        process: 'sp_AutoStart_CRC7',
+        status: 'SUCCESS',
+        recordset: result.recordset?.length > 0 ? result.recordset : null,
+      };
+    } catch (error) {
+      return {
+        process: 'sp_AutoStart_CRC7',
+        status: 'ERROR',
+        message: error.message,
+      };
+    }
+  }
+
+  async processKMTMappedMES_CRC7() {
+    try {
+      const req = await this.commonService.getConnection();
+      const result = await req.execute('sp_MappedMES_CRC7');
+
+      return {
+        process: 'sp_MappedMES_CRC7',
+        status: 'SUCCESS',
+        recordset: result.recordset?.length > 0 ? result.recordset : null,
+      };
+    } catch (error) {
+      return {
+        process: 'sp_MappedMES_CRC7',
+        status: 'ERROR',
+        message: error.message,
+      };
+    }
+  }
+
+  // processKMTMappedMESCRC7003
+  async processKMTMappedMES_CRC7_003() {
+    try {
+      const req = await this.commonService.getConnection();
+      const result = await req.execute('sp_MappedMES_CRC7_003');
+      return {
+        process: 'sp_MappedMES_CRC7_003',
+        status: 'SUCCESS',
+        recordset: result.recordset?.length > 0 ? result.recordset : null,
+      };
+    } catch (error) {
+      return {
+        process: 'sp_MappedMES_CRC7_003',
+        status: 'ERROR',
+        message: error.message,
+      };
+    }
+  }
+
+  async processKMTAutoStart_CRC8() {
+    try {
+      const req = await this.commonService.getConnection();
+      const result = await req.execute('sp_AutoStart_CRC8');
+
+      return {
+        process: 'sp_AutoStart_CRC8',
+        status: 'SUCCESS',
+        recordset: result.recordset?.length > 0 ? result.recordset : null,
+      };
+    } catch (error) {
+      return {
+        process: 'sp_AutoStart_CRC8',
+        status: 'ERROR',
+        message: error.message,
+      };
+    }
+  }
+
+  async processKMTMappedMES_CRC8() {
+    try {
+      const req = await this.commonService.getConnection();
+      const result = await req.execute('sp_MappedMES_CRC8');
+
+      return {
+        process: 'sp_MappedMES_CRC8',
+        status: 'SUCCESS',
+        recordset: result.recordset?.length > 0 ? result.recordset : null,
+      };
+    } catch (error) {
+      return {
+        process: 'sp_MappedMES_CRC8',
+        status: 'ERROR',
+        message: error.message,
+      };
+    }
+  }
+
+  // processKMTMappedMESCRC8003
+  async processKMTMappedMES_CRC8_003() {
+    try {
+      const req = await this.commonService.getConnection();
+      const result = await req.execute('sp_MappedMES_CRC8_003');
+      return {
+        process: 'sp_MappedMES_CRC8_003',
+        status: 'SUCCESS',
+        recordset: result.recordset?.length > 0 ? result.recordset : null,
+      };
+    } catch (error) {
+      return {
+        process: 'sp_MappedMES_CRC8_003',
+        status: 'ERROR',
+        message: error.message,
+      };
+    }
+  }
 }

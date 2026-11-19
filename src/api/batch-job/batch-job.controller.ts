@@ -121,6 +121,9 @@ export class BatchJobController extends BaseController {
 
       this.Job_Line_Coat();
       this.Job_Line_Chamfer();
+
+      this.Job_Line_CRC7();
+      this.Job_Line_CRC8();
     }
 
     if (
@@ -401,6 +404,46 @@ export class BatchJobController extends BaseController {
 
     } catch (error) {
       this.writeBatchLog('[ERROR] ' + JSON.stringify(error), 'Chamfer');
+    }
+  }
+  
+  async Job_Line_CRC7() {
+    try {
+      this.writeBatchLog('Job_Line_CRC7 started', 'CRC7');
+
+      const result = await this.service.processKMTAutoStart_CRC7();
+      this.writeBatchLog(JSON.stringify(result), 'CRC7');
+
+      const result2 =
+        await this.service.processKMTMappedMES_CRC7();
+      this.writeBatchLog(JSON.stringify(result2), 'CRC7');
+
+      const result3 =
+        await this.service.processKMTMappedMES_CRC7_003();
+      this.writeBatchLog(JSON.stringify(result3), 'CRC7');
+
+    } catch (error) {
+      this.writeBatchLog('[ERROR] ' + JSON.stringify(error), 'CRC7');
+    }
+  }
+
+   async Job_Line_CRC8() {
+    try {
+      this.writeBatchLog('Job_Line_CRC8 started', 'CRC8');
+
+      const result = await this.service.processKMTAutoStart_CRC8();
+      this.writeBatchLog(JSON.stringify(result), 'CRC8');
+
+      const result2 =
+        await this.service.processKMTMappedMES_CRC8();
+      this.writeBatchLog(JSON.stringify(result2), 'CRC8');
+
+      const result3 =
+        await this.service.processKMTMappedMES_CRC8_003();
+      this.writeBatchLog(JSON.stringify(result3), 'CRC8');
+
+    } catch (error) {
+      this.writeBatchLog('[ERROR] ' + JSON.stringify(error), 'CRC8');
     }
   }
 
